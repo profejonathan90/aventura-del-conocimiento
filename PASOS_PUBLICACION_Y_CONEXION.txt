@@ -1,0 +1,46 @@
+CONFIGURACIÓN FINAL PARA CLASSROOM Y PANEL DOCENTE
+
+Lo que ya queda preparado en esta carpeta:
+- Juego con contenidos de los cuatro proyectos de la planeación.
+- Identidad visual Profe Jonathan.
+- Envío de resultados a Supabase cuando config.js tenga credenciales válidas.
+- Acceso docente por enlace de un solo uso enviado al correo institucional.
+- Lectura de resultados limitada por RLS al correo jimenez.jonathan@colegioinglessutherland.com.
+- No se incluye ninguna clave secreta de servidor.
+
+PASO A. Crear la base de datos (requiere que el titular inicie sesión)
+1. Entra a https://supabase.com y crea un proyecto con tu cuenta institucional si tu política escolar lo permite.
+2. En el proyecto, abre SQL Editor.
+3. Copia y ejecuta todo el contenido de supabase_schema.sql.
+4. En Authentication > Providers, confirma que Email está habilitado.
+5. En Authentication > URL Configuration, agrega el dominio final del juego como Site URL y Redirect URL. Para pruebas, puedes añadir la URL temporal de Pages cuando la publiques.
+6. En Project Settings > API, copia Project URL y la clave publicable (anon/publishable). No copies service_role ni secret key.
+
+PASO B. Configurar el cliente
+1. Abre config.js con un editor de texto.
+2. Sustituye PEGA_AQUI_TU_PROJECT_URL por Project URL.
+3. Sustituye PEGA_AQUI_TU_PUBLISHABLE_OR_ANON_KEY por la clave publicable.
+4. Guarda config.js.
+
+PASO C. Publicar para Classroom
+1. Crea un repositorio privado o público en GitHub. GitHub Pages requiere que la publicación sea compatible con la configuración y el plan de la cuenta; los repositorios públicos son la opción simple.
+2. Sube TODOS los archivos de esta carpeta, incluida la carpeta raíz: index.html, config.js, manifest.webmanifest, sw.js, el logo y SQL/guía.
+3. En Settings > Pages, activa la publicación desde la rama principal y la carpeta raíz.
+4. Espera a que GitHub Pages proporcione la URL HTTPS.
+5. Agrega esa URL en Supabase Authentication > URL Configuration.
+6. Prueba el juego como alumno en una ventana privada y comprueba que el resultado aparece en la tabla.
+7. En el panel docente, solicita el enlace de acceso al correo institucional y abre el correo para autenticarte. Después podrás consultar la tabla.
+8. Comparte la URL del juego en Google Classroom como material o tarea.
+
+IMPORTANTE
+- El correo institucional no me da acceso automático a tu Google Workspace, GitHub o Supabase. No puedo crear proyectos ni publicar en cuentas externas sin que el titular realice el inicio de sesión y autorice esas acciones.
+- Nunca compartas contraseñas, códigos de verificación ni claves secretas en este chat.
+- La clave publicable/anon puede estar en el navegador si RLS está bien configurado; la service_role/secret jamás.
+- Los alumnos deben usar un nombre corto o identificador asignado por la escuela, no apellidos ni información sensible.
+- Antes de usar con menores, confirma autorización y reglas de privacidad del colegio.
+- El panel consulta hasta 500 registros recientes. Los resultados se guardan por intento y código de clase.
+
+REFERENCIAS OFICIALES
+Supabase JS CDN: https://supabase.com/docs/reference/javascript/installing
+RLS: https://supabase.com/docs/guides/database/postgres/row-level-security
+GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site

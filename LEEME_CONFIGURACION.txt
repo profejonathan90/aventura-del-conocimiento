@@ -1,0 +1,70 @@
+AVENTURA DEL CONOCIMIENTO · PROFE JONATHAN
+Versión de trabajo: juego web adaptable para Classroom.
+
+CONTENIDOS INCLUIDOS DE LA PLANEACIÓN (7–11 diciembre 2026)
+LENGUAJES:
+- normas, reglas, reglamentos y acuerdos; función y ventajas;
+- título, subtítulos, artículos, incisos, numerales y viñetas;
+- redacción breve, clara y precisa;
+- infinitivo, imperativo y futuro de indicativo;
+- convivencia respetuosa, inclusión, equidad, prevención de violencia y acoso;
+- diálogo, negociación, resolución pacífica de conflictos y revisión del reglamento.
+
+SABERES Y PENSAMIENTO CIENTÍFICO:
+- potenciación como multiplicación de factores iguales;
+- base y exponente; escritura de productos como potencias;
+- cálculo de cuadrados naturales y cuadrados perfectos;
+- identificación de números faltantes;
+- arreglos cuadrados, áreas y problemas de patios, ventanas, tableros, jardines, terrenos y plazas.
+
+ÉTICA, NATURALEZA Y SOCIEDADES:
+- seis continentes y océanos;
+- paisajes, zonas climáticas, relieve, aguas y ubicación geográfica;
+- regiones climáticas, políticas, religiosas, lingüísticas, culturales y económicas;
+- Mesoamérica, América Latina y América anglosajona;
+- Europa y Unión Europea; comparación histórica con 1815;
+- Australopithecus y Homo, primeros cazadores-recolectores, herramientas y fuego;
+- Paleolítico y Neolítico; nomadismo, agricultura, domesticación y aldeas;
+- diversidad cultural, migraciones e intercambio.
+
+DE LO HUMANO Y LO COMUNITARIO:
+- sistema nervioso central y periférico: cerebro, médula y nervios;
+- movimientos voluntarios, involuntarios y reflejos; tiempo de reacción;
+- sistema óseo, esqueleto, columna, huesos, fracturas, esguinces y prevención;
+- sistema inmunológico, piel, mucosas y glóbulos blancos;
+- vacunas, higiene, alimentación equilibrada, hidratación, descanso y actividad física.
+
+USO INMEDIATO
+1. Abre index.html en Chrome/Edge. Funciona como prototipo local.
+2. Para usarlo por enlace en Classroom, publica la carpeta en un alojamiento HTTPS estático (por ejemplo GitHub Pages).
+3. El panel actual solo lee resultados del mismo navegador. NO reúne automáticamente resultados de los equipos de los alumnos.
+
+RESULTADOS COMPARTIDOS: CONFIGURACIÓN NECESARIA
+Para que el docente vea resultados de distintos equipos, se requiere conectar una base de datos en línea.
+Este paquete incluye supabase_schema.sql como punto de partida. Se debe:
+- crear un proyecto Supabase;
+- ejecutar el SQL;
+- añadir la URL y clave pública anon al cliente;
+- crear autenticación docente y una política SELECT solo para la cuenta docente;
+- modificar el juego para enviar INSERT a game_results y consultar resultados con sesión docente.
+No se debe poner una service_role key en el navegador ni publicar resultados escolares sensibles.
+La integración remota y el despliegue no están activados en este paquete: necesitan un proyecto/credenciales y pruebas de permisos.
+
+NOTA DE PRIVACIDAD
+Usar solo nombre de pila o identificador de clase, no apellidos ni datos personales sensibles. Compartir código de clase con el grupo. Obtener autorización escolar/familiar según las políticas del colegio antes de recopilar datos de menores.
+
+PANEL LOCAL
+Clave temporal de demostración: SUTHERLAND6
+Cambiarla antes de cualquier uso real. El panel local solo muestra resultados guardados en ese navegador y permite exportar CSV.
+
+ESTADO
+Prototipo funcional de preguntas con cuatro mundos, selección aleatoria de 10 preguntas por misión, temporizador, XP, explicación posterior a cada respuesta, guardado local y vista docente local. No afirmar que existe sincronización entre dispositivos hasta completar backend y pruebas.
+
+
+MARCA PERSONAL
+Se integró el logotipo proporcionado de Profe Jonathan en la cabecera y portada del videojuego.
+Archivo: profe-jonathan-logo.webp
+
+CLASSROOM Y CORREO INSTITUCIONAL
+El correo institucional permite administrar el curso y compartir el enlace mediante Google Classroom, pero no crea por sí mismo una base de datos de resultados. Classroom distribuye la actividad; el juego debe conectarse a un servicio de datos con permisos y autenticación.
+No compartas contraseñas del correo institucional. Para la integración bastará configurar un proyecto de base de datos y credenciales públicas restringidas, y proteger el acceso docente con autenticación.
